@@ -1,0 +1,7 @@
+{
+  "lang": "vi",
+  "repo": "kickchuot/vmproxmox",
+  "branch": "main",
+  "categories": ["storage", "os", "network", "media", "home", "monitoring", "backup", "tools"],
+  "types": ["vm", "ct", "addon", "tool"]
+}
