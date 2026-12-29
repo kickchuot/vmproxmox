@@ -1,0 +1,43 @@
+{
+  "name": "XPEnology",
+  "type": "vm",
+  "category": "storage",
+  "script": "vm/xpenology-vm.sh",
+  "tested": false,
+  "added": "2026-12-29",
+  "summary": "Tạo máy ảo chạy Synology DSM bằng Arc loader, có đĩa ảo hoặc passthrough ổ thật.",
+  "keywords": ["synology", "dsm", "nas", "arc", "loader", "hdd", "passthrough"],
+  "description": [
+    "Script tải bản Arc loader mới nhất từ GitHub, kiểm tra SHA-256, tạo máy ảo UEFI trên q35 rồi gắn ổ dữ liệu theo lựa chọn của bạn. Mọi bước đều hỏi qua menu, và có bảng tóm tắt để xác nhận trước khi tạo.",
+    "Script không gửi dữ liệu sử dụng ra ngoài. Nếu lỗi giữa chừng, máy ảo đang tạo dở sẽ được xoá."
+  ],
+  "warnings": [
+    "Lần chạy đầu nên dùng đĩa ảo. Passthrough ổ thật chỉ nên thử khi ổ không chứa dữ liệu cần giữ.",
+    "Tài liệu Arc ghi rằng Proxmox 9 có vấn đề với một số hệ thống dựa trên Linux; Proxmox 8 được ghi là ổn định.",
+    "DSM thuộc bản quyền của Synology Inc. Arc chỉ dành cho mục đích học tập, phi thương mại."
+  ],
+  "specs": {
+    "CPU": "2 core, kiểu host",
+    "RAM": "6144 MiB (4096 MiB nếu máy chủ có dưới 10 GB)",
+    "Ổ dữ liệu": "Đĩa ảo, mặc định 32 GiB; hoặc ổ thật, controller passthrough",
+    "Firmware": "UEFI, tắt Secure Boot",
+    "Mạng": "VirtIO, ưu tiên vmbr0"
+  },
+  "requirements": [
+    "Proxmox VE 8.0–8.9 hoặc 9.0–9.3, máy chủ amd64 đã bật VT-x hoặc AMD-V",
+    "Chạy bằng root trong Shell của node, cửa sổ tối thiểu 78x22",
+    "Khoảng 5 GiB trống trong /var/tmp khi tải loader (tự xoá khi xong)",
+    "Khoảng 4 GiB trên storage chứa loader, chưa tính ổ dữ liệu"
+  ],
+  "steps": [
+    "Mở Console của máy ảo trong Proxmox để xem địa chỉ IP mà Arc hiển thị.",
+    "Vào http://<IP máy ảo>:7080, đăng nhập root / arc.",
+    "Làm lần lượt Model, Extras, Network, Build. Chọn phiên bản DSM ở bước Model.",
+    "Trong Extras, chọn addon vmtools và acpid để Proxmox tắt và khởi động lại máy ảo đúng cách.",
+    "Build xong thì khởi động DSM, rồi mở http://<IP máy ảo>:5000 để cài đặt."
+  ],
+  "links": [
+    { "label": "Tài liệu Arc", "url": "https://xpenology.tech/documentation/" },
+    { "label": "Mã nguồn Arc", "url": "https://github.com/AuxXxilium/arc" }
+  ]
+}
